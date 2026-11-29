@@ -21,13 +21,13 @@
   <meta name="twitter:description" content="Building ideas. Exploring possibilities. Creating meaningful impact." />
   <meta name="twitter:image" content="https://rakin.online/images/formal-1.jpg" />
 
-  <!-- Elegant RA Monogram Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23080808'/><rect x='1' y='1' width='62' height='62' rx='13' fill='none' stroke='%2327272A' stroke-width='2'/><text x='32' y='42' font-family='system-ui, -apple-system, serif' font-size='24' font-weight='700' letter-spacing='1.5' fill='%23FFFFFF' text-anchor='middle'>RA</text></svg>" />
+  <!-- Elegant RA Monogram Favicon (Light Executive Serif) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FFFFFF'/><rect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%230F172A' stroke-opacity='0.15' stroke-width='2'/><text x='32' y='42' font-family='Georgia, serif' font-size='24' font-weight='700' letter-spacing='-0.5' fill='%230F172A' text-anchor='middle'>RA</text></svg>" />
 
-  <!-- Luxury Editorial Google Fonts -->
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,20 +42,34 @@
             mono: ['"Space Grotesk"', 'monospace'],
           },
           colors: {
-            noir: {
-              950: '#080808', // Primary requested background
-              900: '#111111', // Secondary background
-              850: '#161616',
-              800: '#1c1c1c',
-              border: '#27272A', // Requested border
-              muted: '#A1A1AA',  // Secondary text
-              accent: '#D4D4D8', // Accent
+            paper: {
+              50: '#FFFFFF',
+              100: '#FAF8F5', // Gallery warm ivory
+              150: '#F4F1EB',
+              200: '#EBE7DF',
+              border: 'rgba(15, 23, 42, 0.08)',
+              borderStrong: 'rgba(15, 23, 42, 0.14)',
+            },
+            obsidian: {
+              950: '#070A10',
+              900: '#0F172A', // Primary typography
+              800: '#1E293B',
+              600: '#475569', // Secondary body
+              400: '#94A3B8', // Captions & subtle lines
+            },
+            bronze: {
+              50: '#FDF8F3',
+              100: '#F7EADB',
+              200: '#EED3B8',
+              500: '#B0833F',
+              600: '#916729',
+              700: '#734E1A',
             }
           },
-          letterSpacing: {
-            tighter: '-0.04em',
-            tightest: '-0.06em',
-            widest: '0.25em',
+          boxShadow: {
+            'card': '0 1px 3px rgba(0,0,0,0.02), 0 12px 30px -10px rgba(15,23,42,0.05)',
+            'card-hover': '0 2px 6px rgba(0,0,0,0.03), 0 20px 40px -12px rgba(15,23,42,0.09)',
+            'pill': '0 1px 2px rgba(0,0,0,0.04)',
           }
         }
       }
@@ -63,95 +77,103 @@
   </script>
 
   <style>
-    /* Global dark minimal styling */
+    /* Global refined light styling */
     html {
-      background-color: #080808;
-      color: #FFFFFF;
+      background-color: #FAF8F5;
+      color: #0F172A;
       scroll-behavior: smooth;
     }
     body {
-      background-color: #080808;
+      background-color: #FAF8F5;
       overflow-x: hidden;
     }
 
     /* Refined minimalist scrollbar */
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #080808;
+      background: #FAF8F5;
     }
     ::-webkit-scrollbar-thumb {
-      background: #27272A;
-      border-radius: 3px;
+      background: #CBD5E1;
+      border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #52525B;
+      background: #94A3B8;
     }
 
-    /* Subtle subtle ambient grain */
-    .cinematic-bg {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
+    /* Architectural paper texture & soft light grid */
+    .editorial-paper {
+      background-color: #FAF8F5;
+      background-image: 
+        radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
 
-    /* Smooth reveal animations */
-    .fade-up {
+    /* Card styling */
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 14px 32px -12px rgba(15, 23, 42, 0.05);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-card:hover {
+      border-color: rgba(15, 23, 42, 0.18);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 20px 44px -14px rgba(15, 23, 42, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .editorial-pill {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Scroll animations */
+    .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .fade-up.visible {
+    .reveal-on-scroll.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Minimalist card borders */
-    .cinematic-card {
-      background-color: #111111;
-      border: 1px solid #27272A;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .cinematic-card:hover {
-      border-color: #52525B;
-      transform: translateY(-2px);
-    }
-
-    /* Custom subtle cursor for desktop */
+    /* Custom subtle desktop cursor */
     @media (pointer: fine) {
-      .custom-cursor {
-        width: 20px;
-        height: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        transition: transform 0.15s ease-out, opacity 0.2s ease-out, width 0.2s, height 0.2s, background-color 0.2s;
-        transform: translate(-50%, -50%);
-      }
-      .custom-cursor-dot {
-        width: 4px;
-        height: 4px;
-        background-color: #FFFFFF;
+      .cursor-dot {
+        width: 5px;
+        height: 5px;
+        background-color: #0F172A;
         border-radius: 50%;
         position: fixed;
         pointer-events: none;
         z-index: 10000;
         transform: translate(-50%, -50%);
       }
+      .cursor-ring {
+        width: 28px;
+        height: 28px;
+        border: 1.5px solid rgba(15, 23, 42, 0.3);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.15s ease-out, width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+        transform: translate(-50%, -50%);
+      }
     }
     @media (pointer: coarse) {
-      .custom-cursor, .custom-cursor-dot {
+      .cursor-dot, .cursor-ring {
         display: none !important;
       }
     }
 
-    /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       * {
         animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
@@ -159,67 +181,78 @@
   </style>
 </head>
 
-<body class="cinematic-bg text-white font-sans antialiased selection:bg-white selection:text-black min-h-screen relative">
+<body class="editorial-paper text-obsidian-900 font-sans antialiased selection:bg-obsidian-900 selection:text-white min-h-screen relative">
 
   <!-- Desktop Cursor Elements -->
-  <div id="cursor" class="custom-cursor hidden md:block"></div>
-  <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+  <div id="cursor-ring" class="cursor-ring hidden md:block"></div>
+  <div id="cursor-dot" class="cursor-dot hidden md:block"></div>
 
-  <!-- Ambient Cinematic Glows -->
-  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[450px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-800/15 via-transparent to-transparent pointer-events-none -z-10"></div>
+  <!-- Ambient Light Orbs -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[420px] bg-gradient-to-b from-amber-100/30 via-transparent to-transparent pointer-events-none -z-10"></div>
+  <div class="fixed top-1/3 -right-20 w-[500px] h-[500px] bg-indigo-50/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
   <!-- ================= STICKY NAVIGATION BAR ================= -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-5 px-4 sm:px-8 border-b border-transparent">
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8 border-b border-transparent">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
       <!-- Logo: RAKIN ASHAB. -->
       <a href="#home" class="group flex items-center gap-3 focus:outline-none">
-        <span class="font-mono text-sm sm:text-base font-bold tracking-widest text-white group-hover:text-zinc-300 transition-colors uppercase">
-          RAKIN ASHAB<span class="text-zinc-500">.</span>
+        <span class="w-8 h-8 rounded-lg bg-obsidian-900 text-white font-serif font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:bg-bronze-600 transition-colors">
+          RA
+        </span>
+        <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian-900 uppercase group-hover:text-bronze-600 transition-colors">
+          RAKIN ASHAB<span class="text-bronze-500">.</span>
         </span>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-zinc-400">
-        <a href="#home" class="nav-link hover:text-white transition-colors duration-200">Home</a>
-        <a href="#about" class="nav-link hover:text-white transition-colors duration-200">About</a>
-        <a href="#experience" class="nav-link hover:text-white transition-colors duration-200">Experience</a>
-        <a href="#education" class="nav-link hover:text-white transition-colors duration-200">Education</a>
-        <a href="#skills" class="nav-link hover:text-white transition-colors duration-200">Skills</a>
-        <a href="#ventures" class="nav-link hover:text-white transition-colors duration-200">Ventures</a>
-        <a href="#projects" class="nav-link hover:text-white transition-colors duration-200">Projects</a>
-        <a href="#contact" class="nav-link hover:text-white transition-colors duration-200">Contact</a>
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-[0.14em] text-obsidian-600 font-medium">
+        <a href="#home" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Home</a>
+        <a href="#about" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">About</a>
+        <a href="#experience" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Experience</a>
+        <a href="#education" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Education</a>
+        <a href="#skills" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Skills</a>
+        <a href="#ventures" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Ventures</a>
+        <a href="#projects" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Projects</a>
+        <a href="#contact" class="nav-item hover:text-obsidian-900 transition-colors py-1 relative">Contact</a>
       </nav>
 
-      <!-- Desktop Contact CTA -->
-      <div class="hidden sm:flex items-center gap-4">
-        <a href="#contact" class="px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider border border-noir-border bg-noir-900 text-white hover:bg-white hover:text-black transition-all duration-300">
+      <!-- Desktop Quick Contact CTA -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://wa.me/8801936106621?text=Hello%20MD.%20Rakin%20Ashab,%20I%20visited%20your%20portfolio" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-mono font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5" title="Chat on WhatsApp">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.531 1.77.817 2.796.817 3.181 0 5.768-2.587 5.768-5.768.001-3.18-2.586-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.823 0-3.529-.489-4.996-1.341l-5.004 1.311 1.332-4.869c-1.021-1.536-1.613-3.37-1.613-5.344 0-5.514 4.486-10 10-10s10 4.486 10 10z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="#contact" class="px-5 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-obsidian-900 text-white hover:bg-bronze-600 shadow-sm transition-all duration-300">
           Get in Touch
         </a>
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" class="lg:hidden p-2 text-zinc-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
-        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
-        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"/></svg>
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-obsidian-800 hover:text-obsidian-950 focus:outline-none" aria-label="Toggle Navigation Menu">
+        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="hidden lg:hidden mt-3 max-w-7xl mx-auto bg-noir-900 border border-noir-border rounded-2xl p-6 shadow-2xl transition-all duration-300">
-      <nav class="flex flex-col gap-4 text-xs font-mono uppercase tracking-widest text-zinc-300">
-        <a href="#home" class="mobile-link hover:text-white py-1">Home</a>
-        <a href="#about" class="mobile-link hover:text-white py-1">About</a>
-        <a href="#experience" class="mobile-link hover:text-white py-1">Experience</a>
-        <a href="#education" class="mobile-link hover:text-white py-1">Education</a>
-        <a href="#skills" class="mobile-link hover:text-white py-1">Skills</a>
-        <a href="#ventures" class="mobile-link hover:text-white py-1">Ventures</a>
-        <a href="#projects" class="mobile-link hover:text-white py-1">Projects</a>
-        <a href="#contact" class="mobile-link hover:text-white py-1">Contact</a>
-        <div class="pt-4 mt-2 border-t border-noir-border flex flex-col gap-3">
-          <a href="mailto:contact@rakin.online" class="w-full text-center py-3 rounded-xl bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider">
-            Email Me
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-3 max-w-7xl mx-auto bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-2xl p-6 shadow-xl transition-all duration-300">
+      <nav class="flex flex-col gap-3.5 text-xs font-mono uppercase tracking-widest text-obsidian-700">
+        <a href="#home" class="mobile-nav-link hover:text-obsidian-950 py-1">Home</a>
+        <a href="#about" class="mobile-nav-link hover:text-obsidian-950 py-1">About</a>
+        <a href="#experience" class="mobile-nav-link hover:text-obsidian-950 py-1">Experience</a>
+        <a href="#education" class="mobile-nav-link hover:text-obsidian-950 py-1">Education</a>
+        <a href="#skills" class="mobile-nav-link hover:text-obsidian-950 py-1">Skills</a>
+        <a href="#ventures" class="mobile-nav-link hover:text-obsidian-950 py-1">Ventures</a>
+        <a href="#projects" class="mobile-nav-link hover:text-obsidian-950 py-1">Projects</a>
+        <a href="#contact" class="mobile-nav-link hover:text-obsidian-950 py-1">Contact</a>
+        <div class="pt-4 mt-2 border-t border-slate-100 flex flex-col gap-2.5">
+          <a href="https://wa.me/8801936106621" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-xs font-medium">
+            Chat on WhatsApp
+          </a>
+          <a href="mailto:contact@rakin.online" class="w-full text-center py-2.5 rounded-xl bg-obsidian-900 text-white font-mono text-xs font-semibold uppercase tracking-wider">
+            Email MD. Rakin Ashab
           </a>
         </div>
       </nav>
@@ -230,8 +263,8 @@
   <main>
     <!-- ================= CINEMATIC HERO SECTION ================= -->
     <!-- 
-      RESPONSIVE BREAKPOINT RULES APPLIED HERE:
-      - DESKTOP (lg: 1024px+): 2-Column layout. Portrait visible on the right.
+      RESPONSIVE BREAKPOINT RULES APPLIED:
+      - DESKTOP (lg: 1024px+): 2-Column layout. Portrait prominently visible on the right.
       - TABLET (md: 768px - 1023px): Portrait visible, adaptive proportional layout.
       - MOBILE (< 768px): STRICT MANDATORY RULE — PORTRAIT COMPLETELY HIDDEN.
         NO image placeholder, NO empty space. Typography-focused luxury layout:
@@ -242,75 +275,71 @@
     <section id="home" class="min-h-screen pt-32 sm:pt-40 pb-20 px-4 sm:px-8 flex flex-col justify-center relative">
       <div class="max-w-7xl mx-auto w-full">
         
-        <!-- Two-column grid on Tablet & Desktop; Single column on Mobile -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
           
-          <!-- Content Column (Left on Desktop/Tablet, Full Width on Mobile) -->
+          <!-- Content Column -->
           <div class="md:col-span-7 flex flex-col justify-center">
             
-            <!-- Mobile Editorial Typography Block (Shown only on Mobile < 768px) -->
+            <!-- Mobile Editorial Masthead (Shown ONLY on Mobile < 768px) -->
             <div class="block md:hidden mb-6">
-              <span class="inline-block text-[11px] font-mono uppercase tracking-[0.3em] text-zinc-400 mb-2">
+              <span class="inline-block text-[11px] font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold mb-2">
                 Multi-skilled Professional
               </span>
-              <h1 class="text-5xl sm:text-6xl font-black uppercase tracking-tighter text-white leading-[0.92]">
+              <h1 class="text-5xl sm:text-6xl font-black uppercase tracking-tighter text-obsidian-900 leading-[0.92]">
                 RAKIN<br />
-                <span class="text-zinc-500">ASHAB.</span>
+                <span class="text-slate-400 font-serif font-normal italic">ASHAB.</span>
               </h1>
             </div>
 
-            <!-- Desktop & Tablet Headline Block (Hidden on Mobile) -->
+            <!-- Desktop & Tablet Headline (Hidden on Mobile) -->
             <div class="hidden md:block">
-              <!-- Location / Availability Pill -->
-              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-noir-border bg-noir-900 text-xs font-mono text-zinc-400 mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Bangladesh &bull; Available for Opportunities</span>
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full editorial-pill text-xs font-mono text-obsidian-600 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Bangladesh &bull; Available for Ventures &amp; Growth Roles</span>
               </div>
 
-              <!-- Main Heading -->
-              <h1 class="text-4xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-white mb-3 leading-[1.08]">
+              <h1 class="text-4xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-obsidian-900 mb-3 leading-[1.08]">
                 MD. Rakin Ashab
               </h1>
 
-              <!-- Professional Title -->
-              <div class="text-lg lg:text-2xl font-mono text-zinc-400 font-medium tracking-wide mb-6">
-                Multi-skilled Professional<span class="text-zinc-600">.</span>
+              <div class="text-lg lg:text-2xl font-serif italic text-bronze-600 font-medium tracking-wide mb-6">
+                Multi-skilled Professional<span class="text-obsidian-900 not-italic">.</span>
               </div>
             </div>
 
-            <!-- Supporting Text (Common to all viewports) -->
-            <p class="text-zinc-300 text-lg sm:text-xl lg:text-2xl font-serif italic mb-4 leading-relaxed max-w-xl">
+            <!-- Supporting Text (All Viewports) -->
+            <p class="text-obsidian-800 text-lg sm:text-xl lg:text-2xl font-serif italic mb-4 leading-relaxed max-w-xl">
               "Building ideas. Exploring possibilities. Creating meaningful impact."
             </p>
 
             <!-- Additional Description -->
-            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-9 max-w-xl font-light">
-              Driven by ambition, inspired by innovation, and committed to continuous growth. Combining business development, client relations, and hospitality excellence with an entrepreneurial mindset.
+            <p class="text-obsidian-600 text-sm sm:text-base leading-relaxed mb-8 max-w-xl font-normal">
+              Driven by ambition, inspired by innovation, and committed to continuous growth. Combining business development, client relationship management, and hospitality excellence with an entrepreneurial mindset.
             </p>
 
             <!-- CTA Action Buttons -->
             <div class="flex flex-wrap items-center gap-4">
-              <a href="#ventures" class="px-7 py-3.5 rounded-full text-xs font-mono uppercase tracking-widest bg-white text-black hover:bg-zinc-200 transition-all duration-300 shadow-xl flex items-center gap-2">
+              <a href="#ventures" class="px-7 py-3.5 rounded-full text-xs font-mono uppercase tracking-widest bg-obsidian-900 text-white hover:bg-bronze-600 transition-all duration-300 shadow-md flex items-center gap-2">
                 <span>View My Work</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
               </a>
-              <a href="#contact" class="px-7 py-3.5 rounded-full text-xs font-mono uppercase tracking-widest border border-noir-border bg-noir-900 text-white hover:border-zinc-500 transition-all duration-300">
+              <a href="#contact" class="px-7 py-3.5 rounded-full text-xs font-mono uppercase tracking-widest editorial-pill text-obsidian-800 hover:border-obsidian-900 transition-all duration-300">
                 Let's Connect
               </a>
             </div>
 
             <!-- Quick Professional Badges -->
-            <div class="pt-10 mt-10 border-t border-noir-border grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono text-zinc-400">
+            <div class="pt-8 mt-10 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono text-obsidian-600">
               <div>
-                <span class="block text-white font-bold text-sm">Insaf Overseas</span>
+                <span class="block text-obsidian-900 font-bold text-sm">Insaf Overseas</span>
                 <span>Business Development</span>
               </div>
               <div>
-                <span class="block text-white font-bold text-sm">One Stop Solutions</span>
+                <span class="block text-obsidian-900 font-bold text-sm">One Stop Solutions</span>
                 <span>Founder / Agency</span>
               </div>
               <div class="col-span-2 sm:col-span-1">
-                <span class="block text-white font-bold text-sm">Hospitality Mgmt.</span>
+                <span class="block text-obsidian-900 font-bold text-sm">Hospitality Mgmt.</span>
                 <span>Update Institute</span>
               </div>
             </div>
@@ -326,26 +355,23 @@
           <div class="hidden md:block md:col-span-5 relative">
             <div class="relative mx-auto max-w-md lg:max-w-none">
               
-              <!-- Subtle artistic shadow border -->
-              <div class="cinematic-card p-2 rounded-2xl overflow-hidden shadow-2xl relative group">
-                <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-noir-900">
+              <!-- Refined art frame -->
+              <div class="editorial-card p-3 rounded-3xl overflow-hidden relative group">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-slate-100">
                   <img 
                     src="images/formal-1.jpg" 
                     alt="MD. Rakin Ashab - Multi-skilled Professional" 
-                    class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                     onerror="this.onerror=null; this.src='assets/rakin-executive.jpg';"
                   />
-                  <!-- Luxury vignette scrim -->
-                  <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent opacity-80"></div>
-
-                  <!-- Overlay Dossier Tag -->
-                  <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-noir-950/80 border border-noir-border backdrop-blur-md flex items-center justify-between">
+                  <!-- Bottom caption in photo -->
+                  <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl backdrop-blur-md bg-white/90 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                      <span class="block text-[11px] font-mono uppercase tracking-widest text-zinc-400">Identity</span>
-                      <span class="text-sm font-semibold text-white">MD. Rakin Ashab</span>
+                      <span class="block text-[10px] font-mono uppercase tracking-widest text-bronze-600 font-semibold">MD. RAKIN ASHAB</span>
+                      <span class="text-xs font-semibold text-obsidian-900">Dhaka, Bangladesh</span>
                     </div>
-                    <span class="text-[11px] font-mono text-zinc-400 px-2.5 py-1 rounded-md bg-noir-900 border border-noir-border">
-                      Bangladesh
+                    <span class="text-[10px] font-mono text-obsidian-600 px-2 py-1 rounded bg-slate-100 border border-slate-200">
+                      Originally Jashore
                     </span>
                   </div>
                 </div>
@@ -358,9 +384,9 @@
 
         <!-- Scroll Indicator -->
         <div class="mt-16 sm:mt-20 flex justify-center">
-          <a href="#about" class="inline-flex flex-col items-center gap-2 text-zinc-500 hover:text-white transition-colors" aria-label="Scroll to About Section">
-            <span class="text-[10px] font-mono uppercase tracking-widest">Scroll</span>
-            <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          <a href="#about" class="inline-flex flex-col items-center gap-2 text-obsidian-400 hover:text-obsidian-900 transition-colors" aria-label="Scroll to About Section">
+            <span class="text-[10px] font-mono uppercase tracking-widest">Scroll to Explore</span>
+            <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </a>
         </div>
 
@@ -368,14 +394,13 @@
     </section>
 
 
-    <!-- ================= ABOUT ME SECTION ================= -->
-    <section id="about" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border relative">
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 relative bg-white">
       <div class="max-w-7xl mx-auto">
         
-        <!-- Section Header -->
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">01 / Biography</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">01 / Biography</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             A Little About Me
           </h2>
         </div>
@@ -383,9 +408,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           <!-- Extended Biography & Core Narrative -->
-          <div class="lg:col-span-7 space-y-6 text-zinc-300 font-light text-base sm:text-lg leading-relaxed fade-up">
+          <div class="lg:col-span-7 space-y-6 text-obsidian-700 font-normal text-base sm:text-lg leading-relaxed reveal-on-scroll">
             
-            <p class="text-xl sm:text-2xl text-white font-serif italic leading-relaxed">
+            <p class="text-xl sm:text-2xl text-obsidian-900 font-serif italic leading-relaxed border-l-4 border-bronze-500 pl-4 py-1">
               "Driven by curiosity. Focused on growth. Inspired by possibilities."
             </p>
 
@@ -397,22 +422,22 @@
               My professional journey combines experience in business development, customer relationship management, student consultancy, and travel services with an entrepreneurial mindset.
             </p>
 
-            <p>
+            <p class="text-obsidian-950 font-medium">
               I believe in continuous improvement, discipline, creativity, and building meaningful solutions that create value.
             </p>
 
             <!-- Personal Philosophy & Vision Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6">
-              <div class="p-5 rounded-xl cinematic-card">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">Personal Philosophy</span>
-                <p class="text-xs text-zinc-300 leading-normal">
+              <div class="p-6 rounded-2xl editorial-card">
+                <span class="text-xs font-mono uppercase tracking-wider text-bronze-600 font-semibold block mb-2">Personal Philosophy</span>
+                <p class="text-xs text-obsidian-600 leading-relaxed font-light">
                   Discipline and empathy form the bedrock of enduring relationships—whether dealing with corporate clients, students, or hospitality guests.
                 </p>
               </div>
 
-              <div class="p-5 rounded-xl cinematic-card">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">Future Vision</span>
-                <p class="text-xs text-zinc-300 leading-normal">
+              <div class="p-6 rounded-2xl editorial-card">
+                <span class="text-xs font-mono uppercase tracking-wider text-bronze-600 font-semibold block mb-2">Future Vision</span>
+                <p class="text-xs text-obsidian-600 leading-relaxed font-light">
                   Scaling digital ventures, pursuing international academic opportunities, and creating sustainable value across modern business landscapes.
                 </p>
               </div>
@@ -421,45 +446,44 @@
           </div>
 
           <!-- Secondary Image & Quick Profile Dossier -->
-          <div class="lg:col-span-5 space-y-6 fade-up">
+          <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
             
             <!-- Secondary Visual (Executive Lounge Setting) -->
-            <div class="cinematic-card p-2 rounded-2xl overflow-hidden shadow-xl group">
-              <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-noir-900">
+            <div class="editorial-card p-2.5 rounded-2xl overflow-hidden shadow-card group">
+              <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-100">
                 <img 
                   src="images/formal-2.jpg" 
                   alt="MD. Rakin Ashab in Executive Lounge" 
-                  class="w-full h-full object-cover object-center filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   onerror="this.onerror=null; this.src='assets/rakin-lounge.jpg';"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent opacity-70"></div>
-                <div class="absolute bottom-3 left-3 text-[11px] font-mono text-zinc-400 px-3 py-1 rounded bg-noir-950/80 border border-noir-border">
+                <div class="absolute bottom-3 left-3 text-[11px] font-mono text-obsidian-800 px-3 py-1 rounded bg-white/90 border border-slate-200 shadow-xs">
                   Executive &bull; Client Relations &bull; Hospitality
                 </div>
               </div>
             </div>
 
-            <!-- Profile Summary Facts -->
-            <div class="p-6 rounded-2xl cinematic-card space-y-3.5 text-xs font-mono">
-              <div class="flex justify-between border-b border-noir-border pb-2.5">
-                <span class="text-zinc-500 uppercase">Full Name</span>
-                <span class="text-white font-medium">MD. Rakin Ashab</span>
+            <!-- Profile Summary Dossier -->
+            <div class="p-6 rounded-2xl editorial-card space-y-3 text-xs font-mono">
+              <div class="flex justify-between border-b border-slate-100 pb-2.5">
+                <span class="text-obsidian-400 uppercase">Full Name</span>
+                <span class="text-obsidian-900 font-bold">MD. Rakin Ashab</span>
               </div>
-              <div class="flex justify-between border-b border-noir-border pb-2.5">
-                <span class="text-zinc-500 uppercase">Title</span>
-                <span class="text-white font-medium">Multi-skilled Professional</span>
+              <div class="flex justify-between border-b border-slate-100 pb-2.5">
+                <span class="text-obsidian-400 uppercase">Title</span>
+                <span class="text-obsidian-800 font-medium">Multi-skilled Professional</span>
               </div>
-              <div class="flex justify-between border-b border-noir-border pb-2.5">
-                <span class="text-zinc-500 uppercase">Location</span>
-                <span class="text-white font-medium">Bangladesh</span>
+              <div class="flex justify-between border-b border-slate-100 pb-2.5">
+                <span class="text-obsidian-400 uppercase">Location</span>
+                <span class="text-obsidian-800 font-medium">Bangladesh</span>
               </div>
-              <div class="flex justify-between border-b border-noir-border pb-2.5">
-                <span class="text-zinc-500 uppercase">Current Role</span>
-                <span class="text-emerald-400 font-medium">Business Dev. Officer (Insaf Overseas)</span>
+              <div class="flex justify-between border-b border-slate-100 pb-2.5">
+                <span class="text-obsidian-400 uppercase">Current Role</span>
+                <span class="text-emerald-700 font-semibold">Business Dev. Officer (Insaf Overseas)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-zinc-500 uppercase">Venture</span>
-                <span class="text-white font-medium">Founder, One Stop Solutions</span>
+                <span class="text-obsidian-400 uppercase">Venture</span>
+                <span class="text-obsidian-900 font-medium">Founder, One Stop Solutions</span>
               </div>
             </div>
 
@@ -474,69 +498,67 @@
     <!-- ================= CAREER TIMELINE (EXPERIENCE) ================= -->
     <!-- 
       STRICT REQUIREMENT CHECKLIST:
-      1. Business Development Officer at Insaf Overseas (Ongoing/Currently Working indicator)
+      1. Business Development Officer at Insaf Overseas (Status: Ongoing / Currently Working)
       2. Customer Relationship Officer (CRO) at Creative Tours and Travels
       3. Student Consultancy Counselor (Student Consultancy)
       NEVER INCLUDE: Royal Vision, Telesales, Creative Education Consultancy.
-      Do not invent dates or unauthorized roles.
+      Do not invent dates or unspecified organizations.
     -->
-    <section id="experience" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border bg-noir-900/40 relative">
+    <section id="experience" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-paper-100 relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">02 / Career Timeline</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">02 / Career Timeline</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Professional Experience
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
-            A track record grounded in business acquisition, client management, and educational guidance.
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
+            A proven record in client acquisition, corporate relationship management, and international educational advisory.
           </p>
         </div>
 
-        <!-- Vertical Timeline Architecture -->
-        <div class="relative pl-6 sm:pl-8 border-l border-noir-border space-y-12 max-w-4xl">
+        <!-- Vertical Architectural Timeline -->
+        <div class="relative pl-6 sm:pl-8 border-l border-slate-300 space-y-12 max-w-4xl">
           
           <!-- Experience 01: Insaf Overseas (Current Role) -->
-          <div class="relative group fade-up">
-            <!-- Active Timeline Node -->
-            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-noir-950 group-hover:scale-125 transition-transform duration-200"></div>
+          <div class="relative group reveal-on-scroll">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-obsidian-900 border-4 border-paper-100 group-hover:scale-125 transition-transform duration-200"></div>
 
-            <div class="cinematic-card rounded-2xl p-6 sm:p-8 relative">
-              <!-- Top Row: Role, Company & Current Working Badge -->
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Business Development Officer</h3>
-                  <p class="text-sm font-mono text-zinc-400 mt-0.5">Insaf Overseas</p>
+                  <h3 class="text-xl sm:text-2xl font-bold text-obsidian-900 tracking-tight">Business Development Officer</h3>
+                  <p class="text-sm font-mono text-bronze-600 font-medium mt-0.5">Insaf Overseas</p>
                 </div>
                 
                 <!-- Mandatory Currently Working Indicator -->
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono w-fit">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-medium w-fit">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>Currently Working / Ongoing</span>
                 </div>
               </div>
 
               <div class="mt-4">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">Core Responsibilities</span>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300">
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-white font-bold">&check;</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-obsidian-400 font-semibold block mb-2">Core Responsibilities</span>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-obsidian-700">
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Business development and client acquisition</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-white font-bold">&check;</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Client communication and relationship management</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-white font-bold">&check;</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Business promotion and lead generation</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-white font-bold">&check;</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Client support and follow-up</span>
                   </li>
-                  <li class="col-span-1 sm:col-span-2 flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-white font-bold">&check;</span>
+                  <li class="col-span-1 sm:col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Identifying new business opportunities and expansion pathways</span>
                   </li>
                 </ul>
@@ -545,38 +567,38 @@
           </div>
 
           <!-- Experience 02: Creative Tours and Travels -->
-          <div class="relative group fade-up">
-            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-zinc-600 border-4 border-noir-950 group-hover:scale-125 transition-transform duration-200"></div>
+          <div class="relative group reveal-on-scroll">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-paper-100 group-hover:scale-125 transition-transform duration-200"></div>
 
-            <div class="cinematic-card rounded-2xl p-6 sm:p-8">
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Customer Relationship Officer (CRO)</h3>
-                  <p class="text-sm font-mono text-zinc-400 mt-0.5">Creative Tours and Travels</p>
+                  <h3 class="text-xl sm:text-2xl font-bold text-obsidian-900 tracking-tight">Customer Relationship Officer (CRO)</h3>
+                  <p class="text-sm font-mono text-bronze-600 font-medium mt-0.5">Creative Tours and Travels</p>
                 </div>
-                <span class="text-xs font-mono text-zinc-500 px-3 py-1 rounded-full bg-noir-950 border border-noir-border w-fit">
+                <span class="text-xs font-mono text-obsidian-500 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 w-fit">
                   Completed Role
                 </span>
               </div>
 
               <div class="mt-4">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">Core Responsibilities</span>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300">
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-obsidian-400 font-semibold block mb-2">Core Responsibilities</span>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-obsidian-700">
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Customer relationship management</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
-                    <span>Client communication &amp; advisory</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
+                    <span>Client communication &amp; personalized advisory</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Travel service coordination &amp; logistics</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
-                    <span>Customer support &amp; problem solving</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
+                    <span>Customer support &amp; problem resolution</span>
                   </li>
                 </ul>
               </div>
@@ -584,38 +606,38 @@
           </div>
 
           <!-- Experience 03: Student Consultancy Counselor -->
-          <div class="relative group fade-up">
-            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-zinc-600 border-4 border-noir-950 group-hover:scale-125 transition-transform duration-200"></div>
+          <div class="relative group reveal-on-scroll">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-paper-100 group-hover:scale-125 transition-transform duration-200"></div>
 
-            <div class="cinematic-card rounded-2xl p-6 sm:p-8">
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Student Consultancy Counselor</h3>
-                  <p class="text-sm font-mono text-zinc-400 mt-0.5">Industry: Student Consultancy</p>
+                  <h3 class="text-xl sm:text-2xl font-bold text-obsidian-900 tracking-tight">Student Consultancy Counselor</h3>
+                  <p class="text-sm font-mono text-bronze-600 font-medium mt-0.5">Industry: Student Consultancy</p>
                 </div>
-                <span class="text-xs font-mono text-zinc-500 px-3 py-1 rounded-full bg-noir-950 border border-noir-border w-fit">
+                <span class="text-xs font-mono text-obsidian-500 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 w-fit">
                   Completed Role
                 </span>
               </div>
 
               <div class="mt-4">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">Core Responsibilities</span>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300">
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-obsidian-400 font-semibold block mb-2">Core Responsibilities</span>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-obsidian-700">
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Student counseling &amp; academic evaluation</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
-                    <span>Admission guidance &amp; procedure compliance</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
+                    <span>Admission guidance &amp; procedural compliance</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
                     <span>Education consultancy support</span>
                   </li>
-                  <li class="flex items-center gap-2 p-2.5 rounded-lg bg-noir-950 border border-noir-border">
-                    <span class="text-zinc-400 font-bold">&check;</span>
-                    <span>Student and parental communication</span>
+                  <li class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="text-obsidian-900 font-bold">&check;</span>
+                    <span>Active student and parental communication</span>
                   </li>
                 </ul>
               </div>
@@ -628,85 +650,84 @@
     </section>
 
 
-    <!-- ================= ACADEMIC BACKGROUND (EDUCATION) ================= -->
+    <!-- ================= ACADEMIC BACKGROUND ================= -->
     <!-- 
       STRICT REQUIREMENT CHECKLIST:
       1. Diploma in Hospitality Management — Update Hotel Management Institute
       2. Higher Secondary Certificate (HSC) — BAF Shaheen College, Jashore
       DO NOT DISPLAY BATCH NUMBER!
     -->
-    <section id="education" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border relative">
+    <section id="education" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-white relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">03 / Academics</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">03 / Academics</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Academic Background
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
-            Formal foundations in international hospitality management and collegiate education.
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
+            Formal foundations in international hospitality administration and collegiate education.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          <!-- Hospitality Practical Image Area -->
-          <div class="lg:col-span-5 fade-up">
-            <div class="cinematic-card p-2 rounded-2xl overflow-hidden shadow-xl group">
-              <div class="relative rounded-xl overflow-hidden aspect-[3/4] bg-noir-900">
+          <!-- Hospitality Training Photo -->
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <div class="editorial-card p-3 rounded-3xl overflow-hidden shadow-card group">
+              <div class="relative rounded-2xl overflow-hidden aspect-[3/4] bg-slate-100">
                 <img 
                   src="images/hospitality-1.jpg" 
-                  alt="MD. Rakin Ashab in Hospitality Practical Training" 
-                  class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700 ease-out"
+                  alt="MD. Rakin Ashab - Hospitality Training at Update Hotel Management Institute" 
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                   onerror="this.onerror=null; this.src='assets/rakin-hospitality.jpg';"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent opacity-80"></div>
-                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-noir-950/80 border border-noir-border backdrop-blur-md">
-                  <span class="block text-[11px] font-mono uppercase tracking-widest text-zinc-400">Practical Hospitality Training</span>
-                  <span class="text-sm font-semibold text-white">Update Hotel Management Institute</span>
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 border border-slate-200 shadow-sm backdrop-blur-md">
+                  <span class="block text-[10px] font-mono uppercase tracking-widest text-bronze-600 font-semibold">Practical Training Session</span>
+                  <span class="text-sm font-bold text-obsidian-900">Update Hotel Management Institute</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Academic Cards Column -->
-          <div class="lg:col-span-7 space-y-6 fade-up">
+          <!-- Academic Cards -->
+          <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
             
             <!-- Education 01: Diploma in Hospitality Management -->
-            <div class="cinematic-card rounded-2xl p-6 sm:p-8">
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-noir-950 border border-noir-border">
+                <span class="text-xs font-mono uppercase tracking-wider text-bronze-700 font-semibold px-3 py-1 rounded-full bg-amber-50 border border-amber-200">
                   Hospitality Qualification
                 </span>
-                <span class="text-xs font-mono text-zinc-500">Dhaka, Bangladesh</span>
+                <span class="text-xs font-mono text-obsidian-500">Dhaka, Bangladesh</span>
               </div>
-              <h3 class="text-2xl font-bold text-white tracking-tight mb-1">
+              <h3 class="text-2xl font-bold text-obsidian-900 tracking-tight mb-1">
                 Diploma in Hospitality Management
               </h3>
-              <p class="text-base text-zinc-300 font-mono mb-4">
+              <p class="text-base text-bronze-600 font-mono font-medium mb-3">
                 Update Hotel Management Institute
               </p>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Comprehensive training across guest relations, front office administration, food &amp; beverage operations, property standards, and leadership in international hospitality environments.
+              <p class="text-xs text-obsidian-600 leading-relaxed font-light">
+                Comprehensive training across guest relations, front office administration, food &amp; beverage operations, property standards, and leadership in high-standard hospitality environments.
               </p>
             </div>
 
             <!-- Education 02: Higher Secondary Certificate (HSC) -->
-            <div class="cinematic-card rounded-2xl p-6 sm:p-8">
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-noir-950 border border-noir-border">
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-700 font-semibold px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
                   Higher Secondary Certificate (HSC)
                 </span>
-                <span class="text-xs font-mono text-zinc-500">Jashore, Bangladesh</span>
+                <span class="text-xs font-mono text-obsidian-500">Jashore, Bangladesh</span>
               </div>
-              <h3 class="text-2xl font-bold text-white tracking-tight mb-1">
+              <h3 class="text-2xl font-bold text-obsidian-900 tracking-tight mb-1">
                 Higher Secondary Certificate (HSC)
               </h3>
-              <p class="text-base text-zinc-300 font-mono mb-4">
+              <p class="text-base text-bronze-600 font-mono font-medium mb-3">
                 BAF Shaheen College, Jashore
               </p>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Rigorous higher secondary education developing disciplined study habits, interpersonal communication, analytical reasoning, and extracurricular engagement.
+              <p class="text-xs text-obsidian-600 leading-relaxed font-light">
+                Rigorous higher secondary education developing disciplined study habits, interpersonal communication, analytical reasoning, and leadership responsibilities.
               </p>
             </div>
 
@@ -728,109 +749,108 @@
       5. Digital & Technology
       Do not invent percentages or certifications.
     -->
-    <section id="skills" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border bg-noir-900/40 relative">
+    <section id="skills" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-paper-100 relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">04 / Competencies</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">04 / Competencies</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Professional Skills &amp; Capabilities
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
-            An adaptable multi-disciplinary toolkit built across corporate development, client handling, and hospitality.
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
+            An adaptable multi-disciplinary toolkit built across commercial growth, client handling, and hospitality.
           </p>
         </div>
 
-        <!-- Skills Grid: 5 Categories -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
           <!-- Category 1: Business & Entrepreneurship -->
-          <div class="cinematic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+          <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-on-scroll">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-noir-950 border border-noir-border flex items-center justify-center text-white mb-5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.25 2.25L15 6.75"/></svg>
+              <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-bronze-600 mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.25 2.25L15 6.75"/></svg>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Business &amp; Entrepreneurship</h3>
-              <p class="text-xs text-zinc-500 font-mono mb-5">Commercial growth &amp; ownership</p>
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Business &amp; Entrepreneurship</h3>
+              <p class="text-xs text-obsidian-500 font-mono mb-5">Commercial growth &amp; enterprise ownership</p>
               
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Business Development</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Business Management</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Entrepreneurship</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Business Promotion</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Business Development</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Business Management</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Entrepreneurship</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Business Promotion</span>
               </div>
             </div>
           </div>
 
           <!-- Category 2: Sales & Communication -->
-          <div class="cinematic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+          <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-on-scroll">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-noir-950 border border-noir-border flex items-center justify-center text-white mb-5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+              <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Sales &amp; Communication</h3>
-              <p class="text-xs text-zinc-500 font-mono mb-5">Interpersonal &amp; client relations</p>
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Sales &amp; Communication</h3>
+              <p class="text-xs text-obsidian-500 font-mono mb-5">Interpersonal consultation &amp; client relations</p>
               
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Client Communication</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Customer Relationship Management</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Customer Handling</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Lead Generation</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Sales &amp; Marketing</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Client Communication</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Customer Relationship Management</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Customer Handling</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Lead Generation</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Sales &amp; Marketing</span>
               </div>
             </div>
           </div>
 
           <!-- Category 3: Consultancy -->
-          <div class="cinematic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+          <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-on-scroll">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-noir-950 border border-noir-border flex items-center justify-center text-white mb-5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+              <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Consultancy</h3>
-              <p class="text-xs text-zinc-500 font-mono mb-5">Guidance &amp; advisory support</p>
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Consultancy</h3>
+              <p class="text-xs text-obsidian-500 font-mono mb-5">Guidance &amp; academic advisory</p>
               
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Student Counseling</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Admission Guidance</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Client Support</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Education Consultancy</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Student Counseling</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Admission Guidance</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Client Support</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Education Consultancy</span>
               </div>
             </div>
           </div>
 
           <!-- Category 4: Hospitality -->
-          <div class="cinematic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between fade-up">
+          <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-on-scroll">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-noir-950 border border-noir-border flex items-center justify-center text-white mb-5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+              <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Hospitality</h3>
-              <p class="text-xs text-zinc-500 font-mono mb-5">High-touch guest service</p>
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Hospitality</h3>
+              <p class="text-xs text-obsidian-500 font-mono mb-5">High-touch guest service</p>
               
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Guest Relations</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Customer Service</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Hospitality Management</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Service Excellence</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Guest Relations</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Customer Service</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Hospitality Management</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Service Excellence</span>
               </div>
             </div>
           </div>
 
           <!-- Category 5: Digital & Technology -->
-          <div class="cinematic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2 fade-up">
+          <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2 reveal-on-scroll">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-noir-950 border border-noir-border flex items-center justify-center text-white mb-5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+              <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Digital &amp; Technology</h3>
-              <p class="text-xs text-zinc-500 font-mono mb-5">Creative problem solving &amp; web projects</p>
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Digital &amp; Technology</h3>
+              <p class="text-xs text-obsidian-500 font-mono mb-5">Creative problem solving &amp; digital workflow exploration</p>
               
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Digital Marketing</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Website Projects</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Technology Exploration</span>
-                <span class="px-3 py-1.5 rounded-lg bg-noir-950 border border-noir-border text-xs text-zinc-300">Creative Problem Solving</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Digital Marketing</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Website Projects</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Technology Exploration</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-obsidian-800 font-medium">Creative Problem Solving</span>
               </div>
             </div>
           </div>
@@ -842,94 +862,85 @@
 
 
     <!-- ================= VENTURES — ONE STOP SOLUTIONS ================= -->
-    <!-- 
-      STRICT REQUIREMENT CHECKLIST:
-      - Business Name: ONE STOP SOLUTIONS
-      - Tagline: "Every Digital Solution Under One Roof."
-      - My Role: Founder / Business Owner
-      - Introduction: "One Stop Solutions is my entrepreneurial initiative focused on delivering digital services and creative business solutions under one roof."
-      - Services: Digital Marketing, Website Development, Graphic Design, Video Editing.
-      - Configurable website URL.
-    -->
-    <section id="ventures" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border relative">
+    <section id="ventures" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-white relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">05 / Entrepreneurship</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">05 / Entrepreneurship</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Ventures &amp; Enterprise
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
             Founded with an independent vision to deliver cohesive creative and digital solutions.
           </p>
         </div>
 
         <!-- Featured Venture Showcase Banner -->
-        <div class="cinematic-card rounded-3xl p-8 sm:p-12 relative overflow-hidden fade-up">
+        <div class="editorial-card rounded-3xl p-8 sm:p-12 relative overflow-hidden reveal-on-scroll">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div class="lg:col-span-7">
               <div class="flex items-center gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-white text-black font-semibold">
+                <span class="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-obsidian-900 text-white font-semibold">
                   Founder / Business Owner
                 </span>
-                <span class="text-xs font-mono text-zinc-400">Digital Agency Initiative</span>
+                <span class="text-xs font-mono text-obsidian-500">Digital Agency Initiative</span>
               </div>
 
-              <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
+              <h3 class="text-3xl sm:text-4xl font-extrabold text-obsidian-900 tracking-tight mb-2">
                 ONE STOP SOLUTIONS
               </h3>
 
-              <p class="text-lg text-zinc-300 font-serif italic mb-4">
+              <p class="text-lg text-bronze-600 font-serif italic mb-4">
                 "Every Digital Solution Under One Roof."
               </p>
 
-              <p class="text-sm sm:text-base text-zinc-400 font-light leading-relaxed mb-8">
+              <p class="text-sm sm:text-base text-obsidian-600 font-normal leading-relaxed mb-8">
                 One Stop Solutions is my entrepreneurial initiative focused on delivering digital services and creative business solutions under one roof. We craft high-impact brand collateral, modern web interfaces, and targeted growth campaigns.
               </p>
 
               <!-- Dedicated Business Website Link (Configurable) -->
               <div class="flex items-center gap-4">
-                <a href="#contact" class="px-6 py-3 rounded-full text-xs font-mono uppercase tracking-widest bg-white text-black hover:bg-zinc-200 transition-all duration-300 flex items-center gap-2">
+                <a href="#contact" class="px-6 py-3 rounded-full text-xs font-mono uppercase tracking-widest bg-obsidian-900 text-white hover:bg-bronze-600 transition-all duration-300 flex items-center gap-2">
                   <span>Collaborate with OSS</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
-                <span class="text-xs font-mono text-zinc-500">Website URL: Configurable</span>
+                <span class="text-xs font-mono text-obsidian-400">Website URL: Configurable</span>
               </div>
             </div>
 
             <!-- Service Cards Grid -->
             <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               
-              <div class="p-4 rounded-xl bg-noir-950 border border-noir-border flex flex-col justify-between">
-                <span class="text-xs font-mono text-zinc-500">01</span>
+              <div class="p-5 rounded-2xl bg-paper-100 border border-slate-200/80 flex flex-col justify-between">
+                <span class="text-xs font-mono text-bronze-600 font-bold">01</span>
                 <div>
-                  <h4 class="text-sm font-bold text-white mt-3">Digital Marketing</h4>
-                  <p class="text-[11px] text-zinc-400 mt-1">Multi-channel growth &amp; targeted audience acquisition.</p>
+                  <h4 class="text-sm font-bold text-obsidian-900 mt-2">Digital Marketing</h4>
+                  <p class="text-[11px] text-obsidian-600 mt-1">Multi-channel growth &amp; targeted audience acquisition.</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-xl bg-noir-950 border border-noir-border flex flex-col justify-between">
-                <span class="text-xs font-mono text-zinc-500">02</span>
+              <div class="p-5 rounded-2xl bg-paper-100 border border-slate-200/80 flex flex-col justify-between">
+                <span class="text-xs font-mono text-bronze-600 font-bold">02</span>
                 <div>
-                  <h4 class="text-sm font-bold text-white mt-3">Website Development</h4>
-                  <p class="text-[11px] text-zinc-400 mt-1">Responsive, modern web architecture &amp; landing pages.</p>
+                  <h4 class="text-sm font-bold text-obsidian-900 mt-2">Website Development</h4>
+                  <p class="text-[11px] text-obsidian-600 mt-1">Responsive, modern web architecture &amp; landing pages.</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-xl bg-noir-950 border border-noir-border flex flex-col justify-between">
-                <span class="text-xs font-mono text-zinc-500">03</span>
+              <div class="p-5 rounded-2xl bg-paper-100 border border-slate-200/80 flex flex-col justify-between">
+                <span class="text-xs font-mono text-bronze-600 font-bold">03</span>
                 <div>
-                  <h4 class="text-sm font-bold text-white mt-3">Graphic Design</h4>
-                  <p class="text-[11px] text-zinc-400 mt-1">Brand identities, vector systems &amp; marketing assets.</p>
+                  <h4 class="text-sm font-bold text-obsidian-900 mt-2">Graphic Design</h4>
+                  <p class="text-[11px] text-obsidian-600 mt-1">Brand identities, vector systems &amp; marketing assets.</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-xl bg-noir-950 border border-noir-border flex flex-col justify-between">
-                <span class="text-xs font-mono text-zinc-500">04</span>
+              <div class="p-5 rounded-2xl bg-paper-100 border border-slate-200/80 flex flex-col justify-between">
+                <span class="text-xs font-mono text-bronze-600 font-bold">04</span>
                 <div>
-                  <h4 class="text-sm font-bold text-white mt-3">Video Editing</h4>
-                  <p class="text-[11px] text-zinc-400 mt-1">Cinematic reels, commercial edits &amp; brand promos.</p>
+                  <h4 class="text-sm font-bold text-obsidian-900 mt-2">Video Editing</h4>
+                  <p class="text-[11px] text-obsidian-600 mt-1">Dynamic short-form and promotional visual storytelling.</p>
                 </div>
               </div>
 
@@ -943,62 +954,51 @@
 
 
     <!-- ================= PROJECTS SHOWCASE ================= -->
-    <!-- 
-      STRICT REQUIREMENT CHECKLIST:
-      Project 01: ONE STOP SOLUTIONS (Business / Digital Services)
-      Project 02: BLOOD BANK (Social Impact / Technology)
-        - Blood group-based donor discovery
-        - Donor search functionality
-        - Blood donation availability tracking
-        - 90-day blood donation eligibility concept
-        - Mobile-friendly experience
-      Configurable links, no false launch claims.
-    -->
-    <section id="projects" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border bg-noir-900/40 relative">
+    <section id="projects" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-paper-100 relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">06 / Projects</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">06 / Projects</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Featured Projects &amp; Initiatives
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
-            Key ventures and civic technology concepts designed to solve tangible problems.
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
+            Key ventures and civic technology concepts designed to solve real-world challenges.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           <!-- PROJECT 01: ONE STOP SOLUTIONS -->
-          <div class="cinematic-card rounded-2xl p-8 flex flex-col justify-between fade-up group">
+          <div class="editorial-card rounded-2xl p-8 flex flex-col justify-between reveal-on-scroll group">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-noir-950 border border-noir-border">
+                <span class="text-xs font-mono uppercase tracking-wider text-obsidian-700 font-semibold px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
                   Business / Digital Services
                 </span>
-                <span class="text-xs font-mono text-zinc-500">Project 01</span>
+                <span class="text-xs font-mono text-bronze-600 font-bold">Project 01</span>
               </div>
 
-              <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-zinc-300 transition-colors">
+              <h3 class="text-2xl font-bold text-obsidian-900 mb-2 group-hover:text-bronze-600 transition-colors">
                 ONE STOP SOLUTIONS
               </h3>
 
-              <p class="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed mb-6">
+              <p class="text-xs sm:text-sm text-obsidian-600 font-normal leading-relaxed mb-6">
                 An entrepreneurial initiative focused on providing digital solutions for businesses, startups, and personal brands. Encompassing four core service suites to fulfill modern digital brand requirements.
               </p>
 
               <!-- Services Included -->
               <div class="flex flex-wrap gap-2 mb-8">
-                <span class="px-2.5 py-1 rounded bg-noir-950 border border-noir-border text-xs text-zinc-400">Digital Marketing</span>
-                <span class="px-2.5 py-1 rounded bg-noir-950 border border-noir-border text-xs text-zinc-400">Website Development</span>
-                <span class="px-2.5 py-1 rounded bg-noir-950 border border-noir-border text-xs text-zinc-400">Graphic Design</span>
-                <span class="px-2.5 py-1 rounded bg-noir-950 border border-noir-border text-xs text-zinc-400">Video Editing</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-100 border border-slate-200 text-xs text-obsidian-700">Digital Marketing</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-100 border border-slate-200 text-xs text-obsidian-700">Website Development</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-100 border border-slate-200 text-xs text-obsidian-700">Graphic Design</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-100 border border-slate-200 text-xs text-obsidian-700">Video Editing</span>
               </div>
             </div>
 
-            <div class="pt-5 border-t border-noir-border flex items-center justify-between text-xs font-mono">
-              <span class="text-zinc-500">Founder &amp; Strategist</span>
-              <a href="#contact" class="text-white hover:text-zinc-400 transition-colors flex items-center gap-1">
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+              <span class="text-obsidian-500 font-medium">Founder &amp; Strategist</span>
+              <a href="#contact" class="text-obsidian-900 font-semibold hover:text-bronze-600 transition-colors flex items-center gap-1">
                 <span>Inquire Project</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </a>
@@ -1006,47 +1006,47 @@
           </div>
 
           <!-- PROJECT 02: BLOOD BANK -->
-          <div class="cinematic-card rounded-2xl p-8 flex flex-col justify-between fade-up group">
+          <div class="editorial-card rounded-2xl p-8 flex flex-col justify-between reveal-on-scroll group">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-mono uppercase tracking-wider text-rose-400 px-3 py-1 rounded-full bg-noir-950 border border-rose-950/60">
+                <span class="text-xs font-mono uppercase tracking-wider text-rose-800 font-semibold px-3 py-1 rounded-full bg-rose-50 border border-rose-200">
                   Social Impact / Technology
                 </span>
-                <span class="text-xs font-mono text-zinc-500">Project 02</span>
+                <span class="text-xs font-mono text-rose-600 font-bold">Project 02</span>
               </div>
 
-              <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-rose-300 transition-colors">
+              <h3 class="text-2xl font-bold text-obsidian-900 mb-2 group-hover:text-rose-600 transition-colors">
                 BLOOD BANK
               </h3>
 
-              <p class="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed mb-6">
+              <p class="text-xs sm:text-sm text-obsidian-600 font-normal leading-relaxed mb-6">
                 A blood donor connection platform designed to help people find blood donors and make blood donation more accessible. Conceived to streamline urgent medical requests into direct, transparent community connections.
               </p>
 
               <!-- Key Concepts / Features List -->
-              <div class="space-y-2 mb-8 text-xs font-mono text-zinc-300">
-                <div class="flex items-center gap-2 p-2 rounded bg-noir-950 border border-noir-border">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+              <div class="space-y-2 mb-8 text-xs font-mono text-obsidian-700">
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
                   <span>Blood group-based donor discovery (A+, B+, O+, AB+, etc.)</span>
                 </div>
-                <div class="flex items-center gap-2 p-2 rounded bg-noir-950 border border-noir-border">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
                   <span>Instant donor search &amp; geographical filtering</span>
                 </div>
-                <div class="flex items-center gap-2 p-2 rounded bg-noir-950 border border-noir-border">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
                   <span>Blood donation availability tracking &amp; 90-day eligibility logic</span>
                 </div>
-                <div class="flex items-center gap-2 p-2 rounded bg-noir-950 border border-noir-border">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
                   <span>Mobile-friendly, responsive user experience</span>
                 </div>
               </div>
             </div>
 
-            <div class="pt-5 border-t border-noir-border flex items-center justify-between text-xs font-mono">
-              <span class="text-zinc-500">Civic Technology Concept</span>
-              <span class="text-zinc-400">Platform Blueprint</span>
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+              <span class="text-obsidian-500">Civic Technology Concept</span>
+              <span class="text-rose-700 font-semibold">Platform Blueprint</span>
             </div>
           </div>
 
@@ -1057,98 +1057,80 @@
 
 
     <!-- ================= LIFE BEYOND PROFESSIONAL WORK ================= -->
-    <!-- 
-      STRICT REQUIREMENT CHECKLIST:
-      Heading: Life Beyond Professional Work
-      Interests:
-        - Travelling & Exploring New Places
-        - Football
-        - Argentina National Football Team
-        - Lionel Messi
-        - Technology & Artificial Intelligence
-        - Learning New Skills
-        - Entrepreneurship
-      Visually rich, image-led editorial layout.
-    -->
-    <section id="interests" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border relative">
+    <section id="interests" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-white relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">07 / Worldview</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">07 / Worldview</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Life Beyond Professional Work
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
-            Curiosities, passions, and athletic inspirations that fuel my energy and creative thinking.
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
+            Curiosities, passions, and athletic inspirations that fuel my creative energy.
           </p>
         </div>
 
-        <!-- Visual Image Gallery & Interest Cards -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-12">
           
           <!-- Real Travel Image 1: Highlands / Hills -->
-          <div class="md:col-span-6 lg:col-span-4 fade-up">
-            <div class="cinematic-card p-2 rounded-2xl overflow-hidden shadow-xl group">
-              <div class="relative rounded-xl overflow-hidden aspect-[3/4] bg-noir-900">
+          <div class="md:col-span-6 lg:col-span-4 reveal-on-scroll">
+            <div class="editorial-card p-3 rounded-2xl overflow-hidden shadow-card group">
+              <div class="relative rounded-xl overflow-hidden aspect-[3/4] bg-slate-100">
                 <img 
                   src="images/travel-1.jpg" 
                   alt="MD. Rakin Ashab in nature and hill landscapes" 
-                  class="w-full h-full object-cover filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700 ease-out"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   onerror="this.onerror=null; this.src='assets/rakin-travel-hills.jpg';"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent opacity-80"></div>
-                <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-noir-950/80 border border-noir-border backdrop-blur-md">
-                  <span class="block text-xs font-bold text-white">Travelling &amp; Exploring New Places</span>
-                  <span class="text-[11px] font-mono text-zinc-400">Discovering diverse cultures &amp; horizons</span>
+                <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-white/90 border border-slate-200/80 backdrop-blur-md shadow-xs">
+                  <span class="block text-xs font-bold text-obsidian-900">Travelling &amp; Exploring New Places</span>
+                  <span class="text-[11px] font-mono text-bronze-600 font-medium">Discovering diverse cultures &amp; horizons</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Real Travel Image 2: Coastal Beach Sunset -->
-          <div class="md:col-span-6 lg:col-span-4 fade-up">
-            <div class="cinematic-card p-2 rounded-2xl overflow-hidden shadow-xl group">
-              <div class="relative rounded-xl overflow-hidden aspect-[3/4] bg-noir-900">
+          <div class="md:col-span-6 lg:col-span-4 reveal-on-scroll">
+            <div class="editorial-card p-3 rounded-2xl overflow-hidden shadow-card group">
+              <div class="relative rounded-xl overflow-hidden aspect-[3/4] bg-slate-100">
                 <img 
                   src="images/travel-2.jpg" 
-                  alt="MD. Rakin Ashab at ocean beach" 
-                  class="w-full h-full object-cover filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700 ease-out"
+                  alt="MD. Rakin Ashab at ocean beach sunset" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   onerror="this.onerror=null; this.src='assets/rakin-travel-sunset.jpg';"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent opacity-80"></div>
-                <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-noir-950/80 border border-noir-border backdrop-blur-md">
-                  <span class="block text-xs font-bold text-white">Coastal Horizons</span>
-                  <span class="text-[11px] font-mono text-zinc-400">Reflective calm &amp; continuous learning</span>
+                <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-white/90 border border-slate-200/80 backdrop-blur-md shadow-xs">
+                  <span class="block text-xs font-bold text-obsidian-900">Coastal Horizons</span>
+                  <span class="text-[11px] font-mono text-amber-700 font-medium">Reflective calm &amp; continuous learning</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Football & Messi Feature Card -->
-          <div class="md:col-span-12 lg:col-span-4 space-y-4 fade-up">
+          <div class="md:col-span-12 lg:col-span-4 space-y-4 reveal-on-scroll">
             
-            <!-- Football / Argentina / Messi Card -->
-            <div class="cinematic-card rounded-2xl p-6 border-l-4 border-l-sky-500">
+            <div class="editorial-card rounded-2xl p-6 border-l-4 border-l-sky-500">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Sporting Passion</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-sky-800 font-semibold">Sporting Passion</span>
                 <span class="text-lg">⚽</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Football &amp; Argentina</h3>
-              <p class="text-xs text-zinc-400 font-mono mb-3">Lionel Messi &amp; The National Team</p>
-              <p class="text-xs text-zinc-300 font-light leading-relaxed">
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Football &amp; Argentina</h3>
+              <p class="text-xs text-sky-800 font-mono font-medium mb-3">Lionel Messi &amp; The National Team</p>
+              <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
                 An ardent admirer of the Argentina National Football Team and Lionel Messi. Inspired by the sheer resilience, poetic playmaking, leadership under pressure, and relentless dedication to greatness.
               </p>
             </div>
 
-            <!-- Technology & Artificial Intelligence Card -->
-            <div class="cinematic-card rounded-2xl p-6 border-l-4 border-l-zinc-300">
+            <div class="editorial-card rounded-2xl p-6 border-l-4 border-l-bronze-500">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono uppercase tracking-wider text-zinc-300">Curiosity</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-bronze-700 font-semibold">Curiosity</span>
                 <span class="text-lg">⚡</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Technology &amp; AI</h3>
-              <p class="text-xs text-zinc-400 font-mono mb-3">Workflow Acceleration</p>
-              <p class="text-xs text-zinc-300 font-light leading-relaxed">
+              <h3 class="text-lg font-bold text-obsidian-900 mb-1">Technology &amp; AI</h3>
+              <p class="text-xs text-bronze-600 font-mono font-medium mb-3">Workflow Acceleration</p>
+              <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
                 Fascinated by emerging Artificial Intelligence models, intuitive web interfaces, and automated workflows that enable agile entrepreneurs to execute with the speed of an entire department.
               </p>
             </div>
@@ -1162,76 +1144,65 @@
 
 
     <!-- ================= ALWAYS LEARNING. ALWAYS GROWING. ================= -->
-    <!-- 
-      STRICT REQUIREMENT CHECKLIST:
-      Heading: Always Learning. Always Growing.
-      Personal Goals:
-        - Build a successful professional career.
-        - Achieve financial independence.
-        - Grow One Stop Solutions into a successful business.
-        - Pursue international educational opportunities.
-        - Continuously improve professional and communication skills.
-        - Create meaningful projects and positive impact.
-    -->
-    <section id="growth" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border bg-noir-900/40 relative">
+    <section id="growth" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-paper-100 relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">08 / Ambition &amp; Vision</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">08 / Ambition &amp; Vision</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Always Learning. Always Growing.
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-3 font-light">
+          <p class="text-obsidian-600 text-sm sm:text-base mt-3 font-normal">
             Core personal and professional milestones guiding my journey forward.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
-          <div class="cinematic-card rounded-2xl p-6 fade-up">
-            <span class="text-xs font-mono text-zinc-500 block mb-3">Goal 01</span>
-            <h3 class="text-base font-bold text-white mb-2">Build a Successful Professional Career</h3>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+          <div class="editorial-card rounded-2xl p-6 reveal-on-scroll">
+            <span class="text-xs font-mono text-bronze-600 font-bold block mb-3">Goal 01</span>
+            <h3 class="text-base font-bold text-obsidian-900 mb-2">Build a Successful Professional Career</h3>
+            <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
               Establishing an impactful track record across business development, client relations, and modern hospitality administration.
             </p>
           </div>
 
-          <div class="cinematic-card rounded-2xl p-6 fade-up">
-            <span class="text-xs font-mono text-zinc-500 block mb-3">Goal 02</span>
-            <h3 class="text-base font-bold text-white mb-2">Achieve Financial Independence</h3>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+          <div class="editorial-card rounded-2xl p-6 reveal-on-scroll">
+            <span class="text-xs font-mono text-bronze-600 font-bold block mb-3">Goal 02</span>
+            <h3 class="text-base font-bold text-obsidian-900 mb-2">Achieve Financial Independence</h3>
+            <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
               Fostering sustainable economic freedom through diversified commercial ventures, disciplined execution, and value creation.
             </p>
           </div>
 
-          <div class="cinematic-card rounded-2xl p-6 fade-up">
-            <span class="text-xs font-mono text-zinc-500 block mb-3">Goal 03</span>
-            <h3 class="text-base font-bold text-white mb-2">Grow One Stop Solutions into a Successful Business</h3>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+          <div class="editorial-card rounded-2xl p-6 reveal-on-scroll">
+            <span class="text-xs font-mono text-bronze-600 font-bold block mb-3">Goal 03</span>
+            <h3 class="text-base font-bold text-obsidian-900 mb-2">Grow One Stop Solutions into a Successful Business</h3>
+            <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
               Scaling my digital agency to serve high-tier domestic and global clientele with first-class creative and digital marketing solutions.
             </p>
           </div>
 
-          <div class="cinematic-card rounded-2xl p-6 fade-up">
-            <span class="text-xs font-mono text-zinc-500 block mb-3">Goal 04</span>
-            <h3 class="text-base font-bold text-white mb-2">Pursue International Educational Opportunities</h3>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+          <div class="editorial-card rounded-2xl p-6 reveal-on-scroll">
+            <span class="text-xs font-mono text-bronze-600 font-bold block mb-3">Goal 04</span>
+            <h3 class="text-base font-bold text-obsidian-900 mb-2">Pursue International Educational Opportunities</h3>
+            <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
               Broadening academic and cultural horizons through advanced international studies in hospitality leadership and business.
             </p>
           </div>
 
-          <div class="cinematic-card rounded-2xl p-6 fade-up">
-            <span class="text-xs font-mono text-zinc-500 block mb-3">Goal 05</span>
-            <h3 class="text-base font-bold text-white mb-2">Continuously Improve Professional &amp; Communication Skills</h3>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+          <div class="editorial-card rounded-2xl p-6 reveal-on-scroll">
+            <span class="text-xs font-mono text-bronze-600 font-bold block mb-3">Goal 05</span>
+            <h3 class="text-base font-bold text-obsidian-900 mb-2">Continuously Improve Professional &amp; Communication Skills</h3>
+            <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
               Mastering executive communication, emotional intelligence, negotiation, and modern collaborative digital toolsets.
             </p>
           </div>
 
-          <div class="cinematic-card rounded-2xl p-6 fade-up">
-            <span class="text-xs font-mono text-zinc-500 block mb-3">Goal 06</span>
-            <h3 class="text-base font-bold text-white mb-2">Create Meaningful Projects &amp; Positive Impact</h3>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+          <div class="editorial-card rounded-2xl p-6 reveal-on-scroll">
+            <span class="text-xs font-mono text-bronze-600 font-bold block mb-3">Goal 06</span>
+            <h3 class="text-base font-bold text-obsidian-900 mb-2">Create Meaningful Projects &amp; Positive Impact</h3>
+            <p class="text-xs text-obsidian-600 font-normal leading-relaxed">
               Championing civic initiatives like the Blood Bank project to empower communities and save lives through technology.
             </p>
           </div>
@@ -1243,29 +1214,15 @@
 
 
     <!-- ================= CONTACT SECTION ================= -->
-    <!-- 
-      STRICT REQUIREMENT CHECKLIST:
-      Heading: Let's Create Something Meaningful.
-      Supporting Text: "Have an opportunity, an idea, or simply want to connect? I'd love to hear from you."
-      Contact Info:
-        Email: contact@rakin.online
-        LinkedIn: https://www.linkedin.com/in/mohammad-rakin-ashab-54082421a/
-        Instagram: https://www.instagram.com/rakin_ashab/
-        Facebook: https://www.facebook.com/rakinashab
-        GitHub: https://github.com/rakinashab-oss
-        Phone: Configurable (e.g. +880 1936106621)
-      Buttons: Email Me (mailto:), LinkedIn, Instagram, Facebook, GitHub, Phone.
-      All external links open in new tab.
-    -->
-    <section id="contact" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-noir-border relative">
+    <section id="contact" class="py-24 sm:py-32 px-4 sm:px-8 border-t border-slate-200/80 bg-white relative">
       <div class="max-w-7xl mx-auto">
         
-        <div class="max-w-3xl mb-16 fade-up">
-          <span class="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 block mb-3">09 / Connect</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <div class="max-w-3xl mb-16 reveal-on-scroll">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-bronze-600 font-semibold block mb-3">09 / Connect</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian-900">
             Let's Create Something Meaningful.
           </h2>
-          <p class="text-zinc-300 text-lg sm:text-xl font-serif italic mt-3">
+          <p class="text-obsidian-700 text-lg sm:text-xl font-serif italic mt-3">
             "Have an opportunity, an idea, or simply want to connect? I'd love to hear from you."
           </p>
         </div>
@@ -1273,61 +1230,57 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           <!-- Contact Options Column -->
-          <div class="lg:col-span-5 space-y-4 fade-up">
+          <div class="lg:col-span-5 space-y-4 reveal-on-scroll">
             
             <!-- Email Card -->
-            <div class="cinematic-card rounded-2xl p-6 flex items-start justify-between group">
+            <div class="editorial-card rounded-2xl p-6 flex items-start justify-between group">
               <div>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">Direct Email</span>
-                <a href="mailto:contact@rakin.online" class="text-base sm:text-lg font-bold text-white hover:text-zinc-300 transition-colors font-mono">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian-400 font-semibold block mb-1">Direct Email</span>
+                <a href="mailto:contact@rakin.online" class="text-base sm:text-lg font-bold text-obsidian-900 hover:text-bronze-600 transition-colors font-mono">
                   contact@rakin.online
                 </a>
               </div>
-              <a href="mailto:contact@rakin.online" class="p-2.5 rounded-full bg-noir-950 border border-noir-border text-white hover:bg-white hover:text-black transition-colors" title="Send Email">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-              </a>
+              <button onclick="copyToClipboard('contact@rakin.online', 'Email address copied!')" class="p-2.5 rounded-full bg-slate-50 hover:bg-slate-100 text-obsidian-700 hover:text-obsidian-950 transition-colors border border-slate-200" title="Copy email address">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              </button>
             </div>
 
-            <!-- Phone / WhatsApp Card (Configured) -->
-            <div class="cinematic-card rounded-2xl p-6 flex items-start justify-between group">
+            <!-- Phone / WhatsApp Card -->
+            <div class="editorial-card rounded-2xl p-6 flex items-start justify-between group">
               <div>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 block mb-1">Phone / WhatsApp</span>
-                <a href="tel:+8801936106621" class="text-base sm:text-lg font-bold text-white hover:text-zinc-300 transition-colors font-mono">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian-400 font-semibold block mb-1">Phone / WhatsApp</span>
+                <a href="tel:+8801936106621" class="text-base sm:text-lg font-bold text-obsidian-900 hover:text-emerald-700 transition-colors font-mono">
                   +880 1936106621
                 </a>
               </div>
-              <a href="https://wa.me/8801936106621?text=Hello%20MD.%20Rakin%20Ashab" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-full bg-noir-950 border border-noir-border text-emerald-400 hover:bg-emerald-500 hover:text-black transition-colors" title="Chat on WhatsApp">
+              <a href="https://wa.me/8801936106621?text=Hello%20MD.%20Rakin%20Ashab" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition-colors" title="Chat on WhatsApp">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.531 1.77.817 2.796.817 3.181 0 5.768-2.587 5.768-5.768.001-3.18-2.586-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.823 0-3.529-.489-4.996-1.341l-5.004 1.311 1.332-4.869c-1.021-1.536-1.613-3.37-1.613-5.344 0-5.514 4.486-10 10-10s10 4.486 10 10z"/></svg>
               </a>
             </div>
 
-            <!-- Social Profile Links Strip (Working, Opens in New Tab) -->
-            <div class="cinematic-card rounded-2xl p-6">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 block mb-4">Official Social Profiles</span>
+            <!-- Social Links Strip -->
+            <div class="editorial-card rounded-2xl p-6">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian-400 font-semibold block mb-4">Official Social Profiles</span>
               
               <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/in/mohammad-rakin-ashab-54082421a/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-noir-950 border border-noir-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors flex items-center justify-between">
+                <a href="https://www.linkedin.com/in/mohammad-rakin-ashab-54082421a/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-obsidian-800 hover:text-obsidian-950 hover:border-obsidian-900 transition-colors flex items-center justify-between">
                   <span>LinkedIn</span>
-                  <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <svg class="w-3.5 h-3.5 text-obsidian-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 </a>
 
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/rakin_ashab/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-noir-950 border border-noir-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors flex items-center justify-between">
+                <a href="https://www.instagram.com/rakin_ashab/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-obsidian-800 hover:text-obsidian-950 hover:border-obsidian-900 transition-colors flex items-center justify-between">
                   <span>Instagram</span>
-                  <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <svg class="w-3.5 h-3.5 text-obsidian-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 </a>
 
-                <!-- Facebook -->
-                <a href="https://www.facebook.com/rakinashab" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-noir-950 border border-noir-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors flex items-center justify-between">
+                <a href="https://www.facebook.com/rakinashab" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-obsidian-800 hover:text-obsidian-950 hover:border-obsidian-900 transition-colors flex items-center justify-between">
                   <span>Facebook</span>
-                  <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <svg class="w-3.5 h-3.5 text-obsidian-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 </a>
 
-                <!-- GitHub -->
-                <a href="https://github.com/rakinashab-oss" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-noir-950 border border-noir-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors flex items-center justify-between">
+                <a href="https://github.com/rakinashab-oss" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-obsidian-800 hover:text-obsidian-950 hover:border-obsidian-900 transition-colors flex items-center justify-between">
                   <span>GitHub</span>
-                  <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <svg class="w-3.5 h-3.5 text-obsidian-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 </a>
               </div>
             </div>
@@ -1335,65 +1288,71 @@
           </div>
 
           <!-- Interactive Message Form -->
-          <div class="lg:col-span-7 fade-up">
-            <div class="cinematic-card rounded-2xl p-8 sm:p-10">
-              <h3 class="text-xl font-bold text-white mb-2">Send an Inquiry</h3>
-              <p class="text-xs text-zinc-400 font-mono mb-6">
-                Your message will open a prefilled draft to <span class="text-white">contact@rakin.online</span>
+          <div class="lg:col-span-7 reveal-on-scroll">
+            <div class="editorial-card rounded-3xl p-8 sm:p-10 shadow-card">
+              <h3 class="text-xl sm:text-2xl font-bold text-obsidian-900 mb-2">Send an Inquiry</h3>
+              <p class="text-xs sm:text-sm text-obsidian-600 mb-8 font-light">
+                Fill out the details below to initiate a direct message directly to MD. Rakin Ashab.
               </p>
 
               <form onsubmit="handleContactSubmit(event)" class="space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Name</label>
+                    <label class="block text-xs font-mono uppercase text-obsidian-600 font-medium mb-1.5">Your Name *</label>
                     <input 
                       type="text" 
-                      id="nameInput" 
+                      id="senderName" 
                       required 
-                      placeholder="Your Name"
-                      class="w-full px-4 py-3 rounded-xl bg-noir-950 border border-noir-border text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-white transition-colors"
+                      placeholder="e.g. Sarah Jenkins"
+                      class="w-full px-4 py-3 rounded-xl bg-paper-100 border border-slate-200 text-obsidian-900 placeholder-slate-400 focus:outline-none focus:border-obsidian-900 text-sm transition-colors"
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Email</label>
+                    <label class="block text-xs font-mono uppercase text-obsidian-600 font-medium mb-1.5">Your Email *</label>
                     <input 
                       type="email" 
-                      id="emailInput" 
+                      id="senderEmail" 
                       required 
-                      placeholder="your.email@example.com"
-                      class="w-full px-4 py-3 rounded-xl bg-noir-950 border border-noir-border text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-white transition-colors"
+                      placeholder="e.g. sarah@example.com"
+                      class="w-full px-4 py-3 rounded-xl bg-paper-100 border border-slate-200 text-obsidian-900 placeholder-slate-400 focus:outline-none focus:border-obsidian-900 text-sm transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Subject</label>
+                  <label class="block text-xs font-mono uppercase text-obsidian-600 font-medium mb-1.5">Subject / Topic *</label>
                   <input 
                     type="text" 
-                    id="subjectInput" 
+                    id="senderSubject" 
                     required 
-                    placeholder="Project Inquiry / Business Opportunity"
-                    class="w-full px-4 py-3 rounded-xl bg-noir-950 border border-noir-border text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-white transition-colors"
+                    placeholder="e.g. Collaboration with One Stop Solutions"
+                    class="w-full px-4 py-3 rounded-xl bg-paper-100 border border-slate-200 text-obsidian-900 placeholder-slate-400 focus:outline-none focus:border-obsidian-900 text-sm transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Message</label>
+                  <label class="block text-xs font-mono uppercase text-obsidian-600 font-medium mb-1.5">Message *</label>
                   <textarea 
-                    id="messageInput" 
+                    id="senderMessage" 
                     rows="4" 
                     required 
-                    placeholder="Write your message here..."
-                    class="w-full px-4 py-3 rounded-xl bg-noir-950 border border-noir-border text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-white transition-colors resize-none"
+                    placeholder="Write your note or project scope here..."
+                    class="w-full px-4 py-3 rounded-xl bg-paper-100 border border-slate-200 text-obsidian-900 placeholder-slate-400 focus:outline-none focus:border-obsidian-900 text-sm transition-colors resize-none"
                   ></textarea>
                 </div>
 
-                <button 
-                  type="submit" 
-                  class="w-full py-3.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 transition-colors shadow-lg"
-                >
-                  Send Message
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <span class="text-xs text-obsidian-500 font-mono">
+                    Routing to: <strong class="text-obsidian-900">contact@rakin.online</strong>
+                  </span>
+                  <button 
+                    type="submit" 
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest bg-obsidian-900 hover:bg-bronze-600 text-white transition-all duration-200 shadow-md flex items-center justify-center gap-2"
+                  >
+                    <span>Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </button>
+                </div>
               </form>
             </div>
           </div>
@@ -1406,47 +1365,33 @@
 
 
   <!-- ================= FOOTER ================= -->
-  <!-- 
-    STRICT REQUIREMENT CHECKLIST:
-    Display:
-      MD. Rakin Ashab
-      "Building my journey, one step at a time."
-    Include:
-      Social media icons
-      Quick navigation links
-      Email contact
-      Dynamic copyright year
-      Back to Top button
-  -->
-  <footer class="border-t border-noir-border bg-noir-950 py-14 px-4 sm:px-8 text-xs font-mono text-zinc-500">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+  <footer class="border-t border-slate-200/80 bg-white py-12 px-4 sm:px-8 text-xs font-mono text-obsidian-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
       
-      <!-- Brand & Tagline -->
-      <div class="text-center md:text-left">
-        <h4 class="text-sm font-bold text-white tracking-wider uppercase mb-1">
-          MD. Rakin Ashab
-        </h4>
-        <p class="text-zinc-400 font-serif italic text-xs">
-          "Building my journey, one step at a time."
-        </p>
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-obsidian-900 text-white flex items-center justify-center font-bold text-xs">
+          RA
+        </div>
+        <div>
+          <span class="font-bold text-obsidian-900 text-sm">MD. Rakin Ashab</span>
+          <span class="block text-[11px] text-obsidian-500 font-serif italic">"Building my journey, one step at a time."</span>
+        </div>
       </div>
 
-      <!-- Quick Navigation Links -->
-      <div class="flex flex-wrap justify-center gap-6 text-[11px] uppercase tracking-wider text-zinc-400">
-        <a href="#home" class="hover:text-white transition-colors">Home</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
-        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
-        <a href="#education" class="hover:text-white transition-colors">Education</a>
-        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-        <a href="#ventures" class="hover:text-white transition-colors">Ventures</a>
-        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-wider text-obsidian-600">
+        <a href="#home" class="hover:text-obsidian-950 transition-colors">Home</a>
+        <a href="#about" class="hover:text-obsidian-950 transition-colors">About</a>
+        <a href="#experience" class="hover:text-obsidian-950 transition-colors">Experience</a>
+        <a href="#education" class="hover:text-obsidian-950 transition-colors">Education</a>
+        <a href="#skills" class="hover:text-obsidian-950 transition-colors">Skills</a>
+        <a href="#ventures" class="hover:text-obsidian-950 transition-colors">Ventures</a>
+        <a href="#projects" class="hover:text-obsidian-950 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-obsidian-950 transition-colors">Contact</a>
       </div>
 
-      <!-- Copyright & Back to Top -->
-      <div class="flex items-center gap-4 text-center md:text-right">
-        <span>&copy; <span id="currentYear">2026</span> MD. Rakin Ashab</span>
-        <a href="#home" class="p-2 rounded-full border border-noir-border hover:border-white text-zinc-400 hover:text-white transition-colors" title="Back to top">
+      <div class="flex items-center gap-4">
+        <span>&copy; <span id="currentYear">2026</span> MD. Rakin Ashab.</span>
+        <a href="#home" class="p-2 rounded-full border border-slate-200 hover:border-obsidian-900 text-obsidian-600 hover:text-obsidian-950 transition-colors" title="Back to top">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
         </a>
       </div>
@@ -1455,12 +1400,19 @@
   </footer>
 
 
+  <!-- Toast Notification element for copy-to-clipboard -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none px-4 py-3 rounded-xl bg-obsidian-900 text-white shadow-2xl flex items-center gap-2 text-xs font-mono">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+
   <!-- ================= VANILLA JAVASCRIPT LOGIC ================= -->
   <script>
-    // Set dynamic copyright year
+    // Dynamic copyright year
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-    // Mobile menu toggle logic
+    // Mobile navigation toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const hamburgerIcon = document.getElementById('hamburger-icon');
@@ -1479,7 +1431,7 @@
       }
     });
 
-    document.querySelectorAll('.mobile-link').forEach(link => {
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
         hamburgerIcon.classList.remove('hidden');
@@ -1487,40 +1439,63 @@
       });
     });
 
-    // Transparent to solid navbar transition on scroll
+    // Sticky navbar backdrop effect on scroll
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('bg-noir-950/90', 'backdrop-blur-md', 'border-noir-border', 'py-3.5');
-        navbar.classList.remove('py-5', 'border-transparent');
+      if (window.scrollY > 40) {
+        navbar.classList.add('bg-white/85', 'backdrop-blur-md', 'border-slate-200/80', 'py-3', 'shadow-sm');
+        navbar.classList.remove('py-4', 'border-transparent');
       } else {
-        navbar.classList.remove('bg-noir-950/90', 'backdrop-blur-md', 'border-noir-border', 'py-3.5');
-        navbar.classList.add('py-5', 'border-transparent');
+        navbar.classList.remove('bg-white/85', 'backdrop-blur-md', 'border-slate-200/80', 'py-3', 'shadow-sm');
+        navbar.classList.add('py-4', 'border-transparent');
       }
     });
 
-    // Custom desktop cursor movement
-    const cursor = document.getElementById('cursor');
+    // Active navigation scrollspy
+    const sections = ['home', 'about', 'experience', 'education', 'skills', 'ventures', 'projects', 'contact'];
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 180;
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            document.querySelectorAll('.nav-item').forEach(link => {
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('text-obsidian-950', 'font-bold');
+                link.classList.remove('text-obsidian-600');
+              } else {
+                link.classList.remove('text-obsidian-950', 'font-bold');
+                link.classList.add('text-obsidian-600');
+              }
+            });
+          }
+        }
+      });
+    });
+
+    // Custom desktop cursor
     const cursorDot = document.getElementById('cursor-dot');
-    if (cursor && cursorDot && window.matchMedia('(pointer: fine)').matches) {
+    const cursorRing = document.getElementById('cursor-ring');
+    if (cursorDot && cursorRing && window.matchMedia('(pointer: fine)').matches) {
       document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
         cursorDot.style.left = e.clientX + 'px';
         cursorDot.style.top = e.clientY + 'px';
+        cursorRing.style.left = e.clientX + 'px';
+        cursorRing.style.top = e.clientY + 'px';
       });
 
-      // Cursor hover enlargement on links and buttons
       document.querySelectorAll('a, button, input, textarea, select').forEach(el => {
         el.addEventListener('mouseenter', () => {
-          cursor.style.transform = 'translate(-50%, -50%) scale(1.6)';
-          cursor.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
-          cursor.style.borderColor = 'rgba(255, 255, 255, 0.8)';
+          cursorRing.style.transform = 'translate(-50%, -50%) scale(1.6)';
+          cursorRing.style.borderColor = 'rgba(15, 23, 42, 0.7)';
+          cursorRing.style.backgroundColor = 'rgba(15, 23, 42, 0.05)';
         });
         el.addEventListener('mouseleave', () => {
-          cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-          cursor.style.backgroundColor = 'transparent';
-          cursor.style.borderColor = 'rgba(255, 255, 255, 0.4)';
+          cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+          cursorRing.style.borderColor = 'rgba(15, 23, 42, 0.3)';
+          cursorRing.style.backgroundColor = 'transparent';
         });
       });
     }
@@ -1533,19 +1508,55 @@
         }
       });
     }, {
-      threshold: 0.12,
+      threshold: 0.1,
       rootMargin: '0px 0px -40px 0px'
     });
 
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
 
-    // Handle Contact Inquiry Form
+    // Clipboard copy with toast
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(message || 'Copied to clipboard!');
+        }).catch(() => {
+          fallbackCopy(text, message);
+        });
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const temp = document.createElement('input');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(message || 'Copied to clipboard!');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    // Interactive Inquiry Form handler
     function handleContactSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('nameInput').value.trim();
-      const email = document.getElementById('emailInput').value.trim();
-      const subject = document.getElementById('subjectInput').value.trim();
-      const message = document.getElementById('messageInput').value.trim();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const subject = document.getElementById('senderSubject').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
 
       const mailtoUrl = `mailto:contact@rakin.online?subject=${encodeURIComponent(`[Portfolio Inquiry] ${subject} - from ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
       window.location.href = mailtoUrl;
